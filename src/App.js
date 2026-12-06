@@ -18,13 +18,61 @@ import {BrowserRouter , Route , Link, Switch} from 'react-router-dom';
 import Home from './Home';
 import About from './About';
 import Contact from './Contact';
+import Question from './Question';
+import Options from './Options';
+import Score from './Score';
+import { useState } from 'react';
+import  questionBank  from './questionbank';
 
 function App() {
   const docs = [
     { uri: "/resume.docx" }, // Loads from public/sample.pdf
   ];
+  const [current, setCurrent] = useState(0);
+  const [selected, setSelected] = useState("");
+  const [score, setScore] = useState(0);
+  const [finished, setFinished] = useState(false);
+ 
+    const handleSubmit = () => {
+    if (selected === questionBank[current].answer) {
+      setScore((s) => s + 1);
+    }
+    if (current + 1 < questionBank.length) {
+      setCurrent(current + 1);
+      setSelected("");
+    } else {
+      setFinished(true);
+    }
+  };
+
+  const restart = () => {
+    setCurrent(0);
+    setSelected("");
+    setScore(0);
+    setFinished(false);
+  };
+  
   return (
     <div className="App">
+
+      <h1 className="app-title">QUIZ APP</h1>
+      <div className="quiz-card">
+        {finished ? (
+          <Score score={score} total={questionBank.length} onRestart={restart} />
+        ) : (
+          <Question
+            question={questionBank[current]}
+            number={current + 1}
+            total={questionBank.length}
+            selected={selected}
+            onSelect={setSelected}
+            onSubmit={handleSubmit}
+          />
+        )}
+      </div>
+
+
+
       <h1>Function Component</h1>
       <header className="App-header">
         <img src={logo} className="App-logo" alt="logo" />
@@ -62,8 +110,8 @@ function App() {
      <nav>
        <ul>
         <li>      <Link to="/">Home</Link>       </li>
-        <li>       <Link to="/about">About</Link>       </li>
-        <li>       <Link to="/contact">Contact</Link>       </li>
+        <li>       <Link to="/About">About</Link>       </li>
+        <li>       <Link to="/Contact">Contact</Link>       </li>
       </ul>
      </nav>
      <Switch>

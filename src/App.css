@@ -36,3 +36,24 @@
     transform: rotate(360deg);
   }
 }
+body {
+  background-color: #292b2e;
+  color: #ffffff;
+}
+.app-title {
+  margin-top: 2rem;
+  margin-bottom: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+.quiz-card {
+  width: 100%;
+  max-width: 520px;
+  background: #33363b;
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+.option-label {
+  cursor: pointer;
+}
+
